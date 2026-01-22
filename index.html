@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Phase 1 - AI Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Custom Voice Audio - Replace with your chosen voice -->
+    <audio id="voice-prompt" preload="auto">
+        <source src="ask-question-voice.mp3" type="audio/mpeg">
+    </audio>
+    
+    <!-- Ambient Sound for atmosphere -->
+    <audio id="ambient-sound" loop preload="auto">
+        <source src="ambient.mp3" type="audio/mpeg">
+    </audio>
+    
+    <!-- Ripple Sound Effect -->
+    <audio id="ripple-sound" preload="auto">
+        <source src="ripple.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Main Canvas for 3D Animation -->
+    <canvas id="main-canvas"></canvas>
+    
+    <!-- Particle Overlay for extra effects -->
+    <div id="particle-overlay"></div>
+    
+    <!-- Spark Effect Container -->
+    <div id="spark-container"></div>
+
+    <!-- Authentication Container -->
+    <div id="auth-container">
+        <div class="auth-glow"></div>
+        <div id="login-form">
+            <h2>Enter the Portal</h2>
+            <div class="input-group">
+                <input type="email" id="login-email" placeholder="Email" required>
+                <div class="input-glow"></div>
+            </div>
+            <div class="input-group">
+                <input type="password" id="login-password" placeholder="Password" required>
+                <div class="input-glow"></div>
+            </div>
+            <button id="login-button" class="glow-button">
+                <span>Access Portal</span>
+                <div class="button-ripple"></div>
+            </button>
+            <p>New here? <a href="#" id="show-register">Create Account</a></p>
+        </div>
+        <div id="register-form" style="display: none;">
+            <h2>Create Your Portal</h2>
+            <div class="input-group">
+                <input type="email" id="register-email" placeholder="Email" required>
+                <div class="input-glow"></div>
+            </div>
+            <div class="input-group">
+                <input type="password" id="register-password" placeholder="Password" required>
+                <div class="input-glow"></div>
+            </div>
+            <button id="register-button" class="glow-button">
+                <span>Join Portal</span>
+                <div class="button-ripple"></div>
+            </button>
+            <p>Already have access? <a href="#" id="show-login">Login</a></p>
+        </div>
+    </div>
+
+    <!-- User Info -->
+    <div id="user-info" style="display: none;">
+        <span id="user-email"></span>
+        <button id="logout-button">Exit Portal</button>
+    </div>
+
+    <!-- Subscription Modal -->
+    <div id="subscription-modal" style="display: none;">
+        <div id="modal-overlay"></div>
+        <div id="modal-content">
+            <div class="modal-glow"></div>
+            <h2>Unlock Wisdom</h2>
+            <p>Subscribe for just 1 penny per day to unlock unlimited questions.</p>
+            <div id="fake-payment-form">
+                <div class="input-group">
+                    <input type="text" id="fake-card-number" placeholder="Enter 16-digit card number" maxlength="16">
+                    <div class="input-glow"></div>
+                </div>
+                <button id="subscribe-button" class="glow-button gold">
+                    <span>Unlock Now</span>
+                </button>
+                <button id="close-modal-button">Close</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Question/Answer Container -->
+    <div id="qa-container" style="display: none;">
+        <div id="pebble-display">
+            <div id="pebble-glow"></div>
+            <div id="pebble-visual"></div>
+        </div>
+        <div id="question-prompt">Ask your question...</div>
+        <div class="input-group question-group">
+            <input type="text" id="question-input" placeholder="Type your question here...">
+            <div class="input-glow copper"></div>
+        </div>
+        <button id="submit-button" class="glow-button copper">
+            <span>Send into the Void</span>
+            <div class="button-ripple"></div>
+        </button>
+        <div id="response-container">
+            <div class="response-glow"></div>
+            <div id="response-text"></div>
+        </div>
+    </div>
+
+    <!-- Forward Ripple Animation for Question Submission -->
+    <canvas id="forward-ripple-canvas"></canvas>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

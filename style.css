@@ -1,0 +1,742 @@
+/* ============================================
+   PHASE 1 - AI PORTAL LANDING PAGE
+   High-Quality Theatrical Experience
+   ============================================ */
+
+/* CSS Variables for Theming */
+:root {
+    --bg-color: #000000;
+    --bg-secondary: #0a0a0a;
+    --penny-color: #b87333;
+    --penny-dark: #8b5a2b;
+    --penny-light: #cd853f;
+    --penny-glow: rgba(184, 115, 51, 0.6);
+    --copper-shine: #daa06d;
+    --gold-accent: #ffd700;
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0a0;
+    --border-color: #333333;
+    --input-bg: rgba(20, 20, 20, 0.9);
+    --glow-blue: rgba(74, 144, 226, 0.5);
+}
+
+/* Reset & Base */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: 'Orbitron', 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Canvas Styles */
+#main-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    display: block;
+}
+
+#forward-ripple-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 100;
+    pointer-events: none;
+    display: none;
+}
+
+/* Particle Overlay */
+#particle-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, transparent 0%, rgba(0,0,0,0.3) 100%);
+}
+
+/* Spark Container */
+#spark-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200px;
+    height: 200px;
+    z-index: 15;
+    pointer-events: none;
+}
+
+.spark {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: var(--penny-light);
+    border-radius: 50%;
+    box-shadow: 
+        0 0 10px var(--penny-color),
+        0 0 20px var(--penny-glow),
+        0 0 40px var(--gold-accent);
+    animation: sparkFly 1s ease-out forwards;
+}
+
+@keyframes sparkFly {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(0);
+    }
+}
+
+/* ============================================
+   AUTHENTICATION CONTAINER
+   ============================================ */
+#auth-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 420px;
+    background: linear-gradient(135deg, rgba(15, 15, 15, 0.95) 0%, rgba(5, 5, 5, 0.98) 100%);
+    padding: 40px 35px;
+    border-radius: 20px;
+    border: 1px solid rgba(184, 115, 51, 0.3);
+    z-index: 50;
+    backdrop-filter: blur(20px);
+    box-shadow: 
+        0 0 60px rgba(184, 115, 51, 0.15),
+        0 25px 50px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.auth-glow {
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, var(--penny-color), transparent, var(--penny-dark));
+    border-radius: 22px;
+    z-index: -1;
+    opacity: 0.5;
+    filter: blur(10px);
+    animation: glowPulse 3s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.6; }
+}
+
+#auth-container h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-family: 'Cinzel', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--penny-light) 0%, var(--copper-shine) 50%, var(--penny-color) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 30px var(--penny-glow);
+    letter-spacing: 2px;
+}
+
+/* Input Group Styling */
+.input-group {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 16px 20px;
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    color: var(--text-primary);
+    font-size: 15px;
+    font-family: 'Orbitron', sans-serif;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.input-group input::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.7;
+}
+
+.input-group input:focus {
+    border-color: var(--penny-color);
+    box-shadow: 0 0 20px rgba(184, 115, 51, 0.3);
+}
+
+.input-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 12px;
+    opacity: 0;
+    background: linear-gradient(135deg, var(--penny-glow), transparent);
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.input-group input:focus + .input-glow {
+    opacity: 0.3;
+}
+
+.input-glow.copper {
+    background: linear-gradient(135deg, var(--penny-glow), var(--copper-shine));
+}
+
+/* Glow Button */
+.glow-button {
+    position: relative;
+    width: 100%;
+    padding: 16px 30px;
+    background: linear-gradient(135deg, var(--penny-dark) 0%, var(--penny-color) 50%, var(--penny-dark) 100%);
+    border: none;
+    border-radius: 12px;
+    color: var(--text-primary);
+    font-size: 16px;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    box-shadow: 
+        0 4px 15px rgba(184, 115, 51, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.glow-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+        0 8px 30px rgba(184, 115, 51, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.glow-button:active {
+    transform: translateY(0);
+}
+
+.glow-button span {
+    position: relative;
+    z-index: 2;
+}
+
+.glow-button.gold {
+    background: linear-gradient(135deg, #b8860b 0%, var(--gold-accent) 50%, #b8860b 100%);
+}
+
+.glow-button.copper {
+    background: linear-gradient(135deg, var(--penny-dark) 0%, var(--copper-shine) 50%, var(--penny-dark) 100%);
+}
+
+.button-ripple {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.glow-button:active .button-ripple {
+    width: 300px;
+    height: 300px;
+    opacity: 0;
+}
+
+#auth-container p {
+    text-align: center;
+    margin-top: 25px;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+#auth-container a {
+    color: var(--penny-light);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+#auth-container a:hover {
+    color: var(--copper-shine);
+    text-shadow: 0 0 10px var(--penny-glow);
+}
+
+/* ============================================
+   USER INFO BAR
+   ============================================ */
+#user-info {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    z-index: 60;
+    padding: 10px 20px;
+    background: rgba(10, 10, 10, 0.8);
+    border-radius: 30px;
+    border: 1px solid var(--border-color);
+    backdrop-filter: blur(10px);
+}
+
+#user-info span {
+    color: var(--penny-light);
+    font-size: 14px;
+}
+
+#logout-button {
+    padding: 8px 18px;
+    background: transparent;
+    border: 1px solid var(--penny-color);
+    border-radius: 20px;
+    color: var(--penny-light);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#logout-button:hover {
+    background: var(--penny-color);
+    color: var(--bg-color);
+    box-shadow: 0 0 20px var(--penny-glow);
+}
+
+/* ============================================
+   SUBSCRIPTION MODAL
+   ============================================ */
+#subscription-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 200;
+}
+
+#modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(5px);
+}
+
+#modal-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, rgba(15, 15, 15, 0.98) 0%, rgba(5, 5, 5, 0.99) 100%);
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    width: 90%;
+    max-width: 450px;
+    text-align: center;
+    box-shadow: 
+        0 0 80px rgba(255, 215, 0, 0.2),
+        0 30px 60px rgba(0, 0, 0, 0.5);
+}
+
+.modal-glow {
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, var(--gold-accent), transparent, var(--penny-color));
+    border-radius: 22px;
+    z-index: -1;
+    opacity: 0.4;
+    filter: blur(15px);
+    animation: glowPulse 2s ease-in-out infinite;
+}
+
+#modal-content h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    background: linear-gradient(135deg, var(--gold-accent) 0%, var(--copper-shine) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+#modal-content p {
+    color: var(--text-secondary);
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+#fake-payment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#close-modal-button {
+    padding: 12px 25px;
+    background: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    color: var(--text-secondary);
+    font-family: 'Orbitron', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#close-modal-button:hover {
+    border-color: var(--text-primary);
+    color: var(--text-primary);
+}
+
+/* ============================================
+   Q&A CONTAINER
+   ============================================ */
+#qa-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 90%;
+    max-width: 650px;
+    z-index: 40;
+    opacity: 0;
+    animation: fadeInUp 1s ease forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -40%);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+/* Pebble Display in Q&A */
+#pebble-display {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    margin-bottom: 30px;
+}
+
+#pebble-visual {
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(ellipse at 30% 30%, 
+        var(--copper-shine) 0%, 
+        var(--penny-color) 30%, 
+        var(--penny-dark) 70%, 
+        #5a3825 100%);
+    border-radius: 50%;
+    box-shadow: 
+        0 0 30px var(--penny-glow),
+        0 0 60px rgba(184, 115, 51, 0.4),
+        inset 0 -5px 20px rgba(0, 0, 0, 0.5),
+        inset 0 5px 15px rgba(255, 255, 255, 0.2);
+    animation: pebbleFloat 4s ease-in-out infinite;
+}
+
+@keyframes pebbleFloat {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-10px) scale(1.02); }
+}
+
+#pebble-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 150%;
+    height: 150%;
+    background: radial-gradient(ellipse at center, 
+        var(--penny-glow) 0%, 
+        transparent 70%);
+    opacity: 0.5;
+    animation: glowPulse 2s ease-in-out infinite;
+}
+
+/* Question Prompt */
+#question-prompt {
+    font-family: 'Cinzel', serif;
+    font-size: 1.5rem;
+    color: var(--penny-light);
+    margin-bottom: 25px;
+    text-shadow: 0 0 20px var(--penny-glow);
+    animation: textPulse 2s ease-in-out infinite;
+    letter-spacing: 3px;
+}
+
+@keyframes textPulse {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 1; }
+}
+
+/* Question Input Styling */
+.question-group {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+#question-input {
+    text-align: center;
+    font-size: 18px;
+    padding: 20px 25px;
+    background: rgba(15, 15, 15, 0.9);
+    border: 2px solid var(--penny-dark);
+    transition: all 0.4s ease;
+}
+
+#question-input:focus {
+    border-color: var(--penny-color);
+    box-shadow: 
+        0 0 30px var(--penny-glow),
+        0 0 60px rgba(184, 115, 51, 0.2);
+}
+
+#submit-button {
+    min-width: 250px;
+    margin-bottom: 30px;
+}
+
+/* Response Container */
+#response-container {
+    position: relative;
+    width: 100%;
+    min-height: 80px;
+    padding: 25px;
+    background: rgba(10, 10, 10, 0.9);
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+}
+
+#response-container.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.response-glow {
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    right: -1px;
+    bottom: -1px;
+    background: linear-gradient(135deg, var(--penny-glow), transparent, var(--copper-shine));
+    border-radius: 16px;
+    z-index: -1;
+    opacity: 0;
+    filter: blur(10px);
+    transition: opacity 0.5s ease;
+}
+
+#response-container.visible .response-glow {
+    opacity: 0.4;
+}
+
+#response-text {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--text-primary);
+    text-align: center;
+}
+
+/* Loading Animation */
+.loading-dots {
+    display: inline-flex;
+    gap: 8px;
+}
+
+.loading-dots span {
+    width: 10px;
+    height: 10px;
+    background: var(--penny-color);
+    border-radius: 50%;
+    animation: loadingBounce 1.4s ease-in-out infinite;
+}
+
+.loading-dots span:nth-child(1) { animation-delay: 0s; }
+.loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+.loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes loadingBounce {
+    0%, 80%, 100% { 
+        transform: scale(0.8);
+        opacity: 0.5;
+    }
+    40% { 
+        transform: scale(1.2);
+        opacity: 1;
+    }
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Ripple going forward (for question submission) */
+.forward-ripple {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--penny-color);
+    border-radius: 50%;
+    animation: forwardRippleExpand 1.5s ease-out forwards;
+    pointer-events: none;
+    z-index: 150;
+}
+
+@keyframes forwardRippleExpand {
+    0% {
+        width: 10px;
+        height: 10px;
+        opacity: 1;
+        border-width: 3px;
+    }
+    100% {
+        width: 200vmax;
+        height: 200vmax;
+        opacity: 0;
+        border-width: 1px;
+    }
+}
+
+/* Text flying into ripple */
+.flying-text {
+    position: fixed;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 16px;
+    color: var(--penny-light);
+    text-shadow: 0 0 10px var(--penny-glow);
+    animation: flyIntoVoid 1.2s ease-in forwards;
+    pointer-events: none;
+    z-index: 160;
+    white-space: nowrap;
+}
+
+@keyframes flyIntoVoid {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    70% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.1);
+    }
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+@media (max-width: 768px) {
+    #auth-container {
+        padding: 30px 25px;
+    }
+    
+    #auth-container h2 {
+        font-size: 1.5rem;
+    }
+    
+    #question-prompt {
+        font-size: 1.2rem;
+    }
+    
+    #pebble-display {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .glow-button {
+        padding: 14px 25px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    #auth-container {
+        padding: 25px 20px;
+        border-radius: 15px;
+    }
+    
+    #auth-container h2 {
+        font-size: 1.3rem;
+    }
+    
+    .input-group input {
+        padding: 14px 16px;
+        font-size: 14px;
+    }
+    
+    #question-input {
+        font-size: 16px;
+        padding: 16px 20px;
+    }
+}
+
+/* Hide scrollbar but allow scrolling */
+::-webkit-scrollbar {
+    width: 0;
+    background: transparent;
+}
